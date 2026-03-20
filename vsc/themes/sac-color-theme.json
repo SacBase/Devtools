@@ -55,12 +55,16 @@
       }
     },
     {
-      "scope": [
-        "entity.name.function.sac",
-        "support.function.call.sac"
-      ],
+      "scope": "entity.name.function.sac",
       "settings": {
-        "foreground": "#FFDD88"
+        "foreground": "#FFDD88",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "support.function.call.sac",
+      "settings": {
+        "foreground": "#E8BF6A"
       }
     },
     {
@@ -120,16 +124,16 @@
       }
     },
     {
-      "scope": "support.function.primitive.sac",
+      "scope": "support.function.builtin.sac",
       "settings": {
-        "foreground": "#FF7733",
+        "foreground": "#FF6633",
         "fontStyle": "bold"
       }
     },
     {
-      "scope": "support.function.builtin.sac",
+      "scope": "support.function.primitive.sac",
       "settings": {
-        "foreground": "#FF9955",
+        "foreground": "#FF3300",
         "fontStyle": "bold"
       }
     },
