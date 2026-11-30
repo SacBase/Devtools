@@ -1,7 +1,7 @@
 import { FUNCTION_DEFINITION_CAPTURE_PATTERN } from "$constants/regex";
 import { collectSacFiles } from "$util/documentUtils";
 import { cloneRegex } from "$util/regex";
-import { offsetToLineAndCharacter } from "$util/sourceFile";
+import { maskNonCodeText, offsetToLineAndCharacter } from "$util/sourceFile";
 import * as fs from "fs";
 import * as path from "path";
 import { pathToFileURL } from "url";
@@ -21,9 +21,12 @@ function getTextByUri(openDocuments: TextDocument[]): Map<string, string> {
 function extractDefinitionsFromText(uri: string, sourceText: string): SacDefinitionEntry[] {
   const definitions: SacDefinitionEntry[] = [];
 
+  // Match on masked text so signatures inside comments (e.g. `@fn` doc lines) and strings
+  // are ignored. Masking keeps offsets, so positions are still read from the original text.
+  const codeText = maskNonCodeText(sourceText);
   const definitionPattern = cloneRegex(FUNCTION_DEFINITION_CAPTURE_PATTERN);
   let match: RegExpExecArray | null;
-  while ((match = definitionPattern.exec(sourceText)) !== null) {
+  while ((match = definitionPattern.exec(codeText)) !== null) {
     const fullMatch = match[0];
     const functionName = match[1];
     const relativeStart = fullMatch.indexOf(functionName);

@@ -5,14 +5,16 @@ import { pathToFileURL } from "url";
 import { FUNCTION_CALL_PATTERN, FUNCTION_DEFINITION_CAPTURE_PATTERN, MODULE_DECLARATION_CAPTURE_PATTERN } from "$constants/regex";
 import { collectSacFiles } from "$util/documentUtils";
 import { cloneRegex } from "$util/regex";
-import { offsetToLineAndCharacter } from "$util/sourceFile";
+import { maskNonCodeText, offsetToLineAndCharacter } from "$util/sourceFile";
 import type { Location } from "vscode-languageserver/node";
 
 function extractDefinitionsFromText(uri: string, sourceText: string): Location[] {
   const locations: Location[] = [];
+  // Match on masked text so comments and strings are ignored; offsets match the original text.
+  const codeText = maskNonCodeText(sourceText);
 
   const modulePattern = cloneRegex(MODULE_DECLARATION_CAPTURE_PATTERN);
-  const moduleMatch = modulePattern.exec(sourceText);
+  const moduleMatch = modulePattern.exec(codeText);
   if (moduleMatch) {
     const moduleName = moduleMatch[1];
     const moduleStart = moduleMatch.index + moduleMatch[0].indexOf(moduleName);
@@ -31,7 +33,7 @@ function extractDefinitionsFromText(uri: string, sourceText: string): Location[]
 
   const definitionPattern = cloneRegex(FUNCTION_DEFINITION_CAPTURE_PATTERN);
   let match: RegExpExecArray | null;
-  while ((match = definitionPattern.exec(sourceText)) !== null) {
+  while ((match = definitionPattern.exec(codeText)) !== null) {
     const fullMatch = match[0];
     const functionName = match[1];
     const relativeStart = fullMatch.indexOf(functionName);
@@ -103,9 +105,10 @@ export function queryStdlibDefinitions(symbolName: string, workspaceRoot: string
 
       for (const location of extractDefinitionsFromText(pathToFileURL(filePath).toString(), sourceText)) {
         const lineText = sourceText.split(/\r?\n/)[location.range.start.line] ?? "";
-        const callPattern = cloneRegex(FUNCTION_CALL_PATTERN);
-        const definitionMatch = lineText.match(callPattern);
-        if (definitionMatch?.[1] === symbolName) {
+        // exec (not String.match): with the /g flag, match() returns every match and no capture groups.
+        const definitionMatch = cloneRegex(FUNCTION_CALL_PATTERN).exec(lineText);
+        const definesSymbol = definitionMatch?.[1] === symbolName;
+        if (definesSymbol) {
           locations.push(location);
         }
       }
