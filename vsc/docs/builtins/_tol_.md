@@ -1,6 +1,8 @@
 # `_tol_`
 
-Type-conversion builtin family.
+Converts a scalar to `long`.
+
+SaC has no implicit type coercion; conversions are explicit and behave like C casts.
 
 ### Variants In `prf.def`
 

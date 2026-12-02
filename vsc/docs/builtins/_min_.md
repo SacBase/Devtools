@@ -1,6 +1,8 @@
 # `_min_`
 
-Arithmetic, bitwise, or comparison builtin family.
+Minimum: the smaller of `a` and `b`.
+
+With a vector argument it works element-wise; a scalar is combined with every element. Two vectors must have the same length.
 
 ### Variants In `prf.def`
 

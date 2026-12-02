@@ -1,6 +1,8 @@
 # `_bitxor_`
 
-Arithmetic, bitwise, or comparison builtin family.
+Bitwise exclusive OR: `a ^ b` on integers.
+
+The `VxV` variant works element-wise on two vectors of the same length.
 
 ### Variants In `prf.def`
 
