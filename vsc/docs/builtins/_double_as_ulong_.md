@@ -1,6 +1,8 @@
 # `_double_as_ulong_`
 
-Bit reinterpretation builtin family.
+Reinterprets the bits of a `double` as a `ulong`, without converting the value.
+
+The `V` variant does this for every element of a vector. The inverse is `_ulong_as_double_`.
 
 ### Variants In `prf.def`
 

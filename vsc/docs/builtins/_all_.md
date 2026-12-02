@@ -1,6 +1,6 @@
 # `_all_`
 
-Special-purpose builtin family.
+True when every element of a `bool` vector is true.
 
 ### Variants In `prf.def`
 

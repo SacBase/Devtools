@@ -1,6 +1,8 @@
 # `_abs_`
 
-Unary builtin family.
+Absolute value: `|a|`.
+
+With a vector argument it works element-wise.
 
 ### Variants In `prf.def`
 

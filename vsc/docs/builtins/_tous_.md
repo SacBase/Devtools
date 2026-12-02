@@ -1,6 +1,8 @@
 # `_tous_`
 
-Type-conversion builtin family.
+Converts a scalar to `ushort`.
+
+SaC has no implicit type coercion; conversions are explicit and behave like C casts.
 
 ### Variants In `prf.def`
 

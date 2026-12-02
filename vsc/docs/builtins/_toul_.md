@@ -1,6 +1,8 @@
 # `_toul_`
 
-Type-conversion builtin family.
+Converts a scalar to `ulong`.
+
+SaC has no implicit type coercion; conversions are explicit and behave like C casts.
 
 ### Variants In `prf.def`
 
