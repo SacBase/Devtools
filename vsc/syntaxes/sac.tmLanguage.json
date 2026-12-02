@@ -112,6 +112,9 @@
           "end": ";",
           "patterns": [
             {
+              "include": "#sac-comments"
+            },
+            {
               "name": "keyword.control.import.all.sac",
               "match": "\\ball\\b"
             },
@@ -146,7 +149,7 @@
     "sac-types": {
       "patterns": [
         {
-          "match": "\\b(int|bool|char|float|double|void)\\b",
+          "match": "\\b(int|bool|char|float|double|void|byte|ubyte|short|ushort|uint|longlong|ulonglong|long|ulong|floatvec|SACarg)\\b",
           "name": "storage.type.sac"
         }
       ]
@@ -154,7 +157,7 @@
     "sac-type-patterns": {
       "patterns": [
         {
-          "begin": "(int|bool|char|float|double|void)\\s*\\[",
+          "begin": "(int|bool|char|float|double|void|byte|ubyte|short|ushort|uint|longlong|ulonglong|long|ulong|floatvec|SACarg)\\s*\\[",
           "beginCaptures": {
             "0": {
               "name": "punctuation.section.brackets.begin.sac"
@@ -213,8 +216,12 @@
     "sac-keywords": {
       "patterns": [
         {
+          "name": "storage.modifier.sac",
+          "match": "\\b(inline|noinline|specialize|thread)\\b"
+        },
+        {
           "name": "keyword.control.sac",
-          "match": "\\b(if|else|while|do|for|return|typedef|classtype|class|objdef|external|struct|step|width)\\b"
+          "match": "\\b(if|else|while|do|for|return|typedef|classtype|class|objdef|external|struct|step|width|with|local|module|builtin|nested|deprecated|spawn|rspawn)\\b"
         }
       ]
     },
@@ -222,14 +229,14 @@
       "patterns": [
         {
           "name": "keyword.control.directive.pragma.sac",
-          "match": "#\\s*pragma\\s+(linkobj|linksign|header|linkname|sacarg|effect|ctype|gpumem)\\b"
+          "match": "#\\s*pragma\\s+(linkobj|linksign|linkwith|linkname|cudalinkname|header|sacarg|effect|ctype|gpumem|gpukernel|nocuda|noinline|copyfun|freefun|refcounting|refcountdots|mutcthreadfun|wlcomp|safe)\\b"
         }
       ]
     },
     "sac-functions": {
       "patterns": [
         {
-          "begin": "\\b(int|bool|char|float|double|void)\\b",
+          "begin": "\\b(int|bool|char|float|double|void|byte|ubyte|short|ushort|uint|longlong|ulonglong|long|ulong|floatvec|SACarg)\\b",
           "beginCaptures": {
             "1": {
               "name": "storage.type.sac"
@@ -237,6 +244,9 @@
           },
           "end": "(?=\\{)",
           "patterns": [
+            {
+              "include": "#sac-comments"
+            },
             {
               "begin": "\\[",
               "beginCaptures": {
@@ -274,7 +284,12 @@
               "name": "entity.name.function.sac"
             }
           },
-          "end": "(?=\\{)"
+          "end": "(?=\\{)",
+          "patterns": [
+            {
+              "include": "#sac-comments"
+            }
+          ]
         }
       ]
     },
@@ -358,9 +373,35 @@
           "end": "\\)",
           "patterns": [
             {
+              "include": "#sac-comments"
+            },
+            {
               "include": "#sac-shapes-in-calls"
             }
           ]
+        }
+      ]
+    },
+    "sac-comments": {
+      "patterns": [
+        {
+          "name": "comment.block.sac",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.sac"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.end.sac"
+            }
+          }
+        },
+        {
+          "name": "comment.line.double-slash.sac",
+          "match": "//.*$"
         }
       ]
     }
