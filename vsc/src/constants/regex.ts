@@ -32,7 +32,7 @@ export const SYMBOL_START_CHAR_PATTERN = /[A-Za-z_]/;
 export const NOISY_COMPILATION_FAILED_PATTERN = /^compilation failed\b/i;
 export const NOISY_ABORT_PATTERN = /^abort\b/i;
 export const PATH_BACKSLASH_PATTERN = /\\\\/g;
-export const FALLBACK_DIAGNOSTIC_PATTERN = /^(.*?):(\d+)(?::(\d+)(?:-(\d+))?)?(?::\s*(warning|error|fatal|note|info))?\s*:?\s*(.*)$/i;
+export const FALLBACK_DIAGNOSTIC_PATTERN = /^(.*?):(\d+)(?::(\d+)(?:-(\d+))?)?(?::\s*(warning|error|fatal|abort|note|info))?\s*:?\s*(.*)$/i;
 
 export const TOKEN_FOUND_WITH_COMMA_PATTERN = /,\s*`([^`]+)`\s+token\s+found/i;
 export const TOKEN_FOUND_PATTERN = /token\s+`([^`]+)`\s+found/i;
