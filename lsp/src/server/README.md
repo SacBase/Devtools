@@ -14,7 +14,7 @@ The server currently aims to support the following LSP methods:
 
 ## Sac2c's "Symbols" flag
 the sac2c compiler has a `-symbols` flag that outputs to stdout specific data that can be used to power some LSP features as it outputs symbols, their locations, their "parsed type" (e.g. fundef, id, etc) and when applicable a location of their definition (e.g. for function calls it outputs the location of the corresponding function definition). This is a very useful flag for powering LSP features without having to implement a full parser or AST analysis in the LSP server, and the `sac2c` module in this codebase provides helpers to invoke the compiler with this flag and parse its output.
-As we need custom logic to interpret its output we have a separate module for it in `src/sac2c` and the LSP should only have 1 server.ts and these folders:
+As we need custom logic to interpret its output we have a separate module for it in `lsp/src/sac2c` and the LSP should only have 1 server.ts and these folders:
 - `methods/`: contains folders for each LSP namespace
 - `methods/textDocument`: contains folders for each textDocument method (e.g. `hover/`, `definition/`, etc) and the actual implementation of the method handlers.
 - `methods/workspace/`: contains folders for each workspace method (e.g. `didChangeConfiguration/`, etc) and the actual implementation of the method handlers.

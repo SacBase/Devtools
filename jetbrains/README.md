@@ -1,8 +1,9 @@
 # SaC Language Support for CLion / JetBrains IDEs
 
-JetBrains plugin for [SaC (Single Assignment C)](https://www.sac-home.org), built from the
-SaC VS Code extension in the sibling [`vsc/`](../vsc) directory of this repository. Both editors share the same language server, grammar and docs: nothing is
-reimplemented, the plugin bundles them at build time.
+JetBrains plugin for [SaC (Single Assignment C)](https://www.sac-home.org), built from the shared
+language server in [`lsp/`](../lsp) and the SaC VS Code extension in [`vsc/`](../vsc), sibling
+directories in this repository. Both editors share the same language server, grammar and docs:
+nothing is reimplemented, the plugin bundles them at build time.
 
 ![Writing and running a SaC program in CLion](docs/demo.gif)
 
@@ -125,7 +126,7 @@ Settings → Plugins → ⚙ → **Install Plugin from Disk…** → `build/dist
 
 ## Build
 
-The build reads the VS Code extension from `../vsc`, so build from a full Devtools checkout.
+The build reads `../lsp` and `../vsc`, so build from a full Devtools checkout.
 
 The build needs Java 25. CLion ships one, so no separate JDK is needed:
 
@@ -159,7 +160,7 @@ npm --prefix language-server run typecheck
 ```
 
 `npm` and `node` must be on `PATH` for the build, since the language server is bundled with
-esbuild. To build against another VS Code extension checkout, pass `-PsacVscodeDir=<path>`.
+esbuild.
 
 ### Updating the primitive function list
 
@@ -230,7 +231,7 @@ language-server/        JetBrains entry point of the language server (TypeScript
   src/pragmas.ts        #pragma completion: where pragmas are allowed, their names and wlcomp/gpukernel functions
   src/variables.ts      local variables: definitions, usages, scope
   src/vscodeShim.ts     tiny stand-in for the `vscode` module so shared VS Code code runs in the server
-  build.mjs             esbuild bundle of src/ + ../vsc/src
+  build.mjs             esbuild bundle of src/ + ../../lsp/src + ../../vsc/src
 src/main/kotlin/        plugin: LSP client descriptor, TextMate bundle provider, settings, actions
   phases/               sac2c phase viewer (-h break parser, cached -b runs, tab, chooser, diff)
   flags/                completion in `// sac2c:` lines (-h all parser, values, documentation)
@@ -245,7 +246,7 @@ extension's `docs/` next to the plugin jar.
 
 ## Upstream notes
 
-`language-server/src/server.ts` mirrors `vscode/src/lsp-server/server.ts` and adds the capabilities
+`language-server/src/server.ts` mirrors `lsp/src/server/server.ts` and adds the capabilities
 the VS Code extension implements on the client side (formatting, outline, references, hover and
 definition fallbacks). If those move into the upstream server, the JetBrains entry can shrink to
 the upstream file, and VS Code would get them over LSP as well.

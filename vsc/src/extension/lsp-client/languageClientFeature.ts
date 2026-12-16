@@ -1,7 +1,7 @@
 import { SAC_CONFIG_SECTION, SAC_FILE_GLOB, SAC_LANGUAGE_ID, SAC_URI_FILE_SCHEME } from "$constants/language";
 import { provideHoverFallback } from "$extension/fallback/hover-info/hoverProvider";
 import { provideDefinitionFallback } from "$extension/fallback/navigation/definitionProvider";
-import { Logger } from "$util/logging";
+import { Logger } from "$extension/logging";
 import * as path from "path";
 import * as vscode from "vscode";
 import { LanguageClient, Trace, TransportKind } from "vscode-languageclient/node";

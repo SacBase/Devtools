@@ -4,7 +4,7 @@ import * as path from "path";
 import type { TextDocument } from "vscode-languageserver-textdocument";
 import type { Connection, Diagnostic, TextDocuments } from "vscode-languageserver/node";
 
-import type { SacSettings } from "$extension/settings";
+import type { SacSettings } from "$settings";
 import { groupDiagnostics, parseCompilerOutput, presentDiagnostics } from "$lsp-server/methods/textDocument/diagnostics/adapter";
 import { buildDiagnosticWithRange } from "$lsp-server/methods/textDocument/diagnostics/range";
 import { buildRelatedInformation } from "$lsp-server/methods/textDocument/diagnostics/relatedInfo";

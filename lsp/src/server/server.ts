@@ -13,7 +13,7 @@ import {
     TextDocumentSyncKind,
 } from "vscode-languageserver/node";
 
-import { getDefaultSettings, type SacSettings, updateSettings } from "$extension/settings";
+import { getDefaultSettings, type SacSettings, updateSettings } from "$settings";
 import { createDiagnosticsWorkflow } from "$lsp-server/methods/textDocument/diagnostics/workflow";
 import { provideHover } from "$lsp-server/methods/textDocument/hover/hover";
 import { provideDefinition } from "$lsp-server/methods/textDocument/navigation/provider";

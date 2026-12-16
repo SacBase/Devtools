@@ -10,7 +10,7 @@ import {
     SacFormatFeature,
 } from "$extension/fallback";
 import { createLspClientFeatures, type FeatureLifecycle } from "$extension/lsp-client/client";
-import { Logger } from "$util/logging";
+import { Logger } from "$extension/logging";
 
 export interface ExtensionFeatureController {
   dispose(): Promise<void>;

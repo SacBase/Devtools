@@ -1,5 +1,5 @@
 import { type ExtensionFeatureController, registerExtensionFeatures } from "$extension/features";
-import { Logger } from "$util/logging";
+import { Logger } from "$extension/logging";
 import * as vscode from "vscode";
 
 let controller: ExtensionFeatureController | undefined;

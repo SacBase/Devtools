@@ -6,7 +6,7 @@ import { readRuntimeCompilerSettings } from "$extension/settings";
 import { createInvocation, isLikelyMessagingFlagFailure, runSac2c } from "$sac2c/invoke";
 
 import type { ExtensionCommand } from "$extension/commands/types";
-import { Logger } from "$util/logging";
+import { Logger } from "$extension/logging";
 
 const RUN_ACTIVE_FILE_COMMAND_ID = "sac.runActiveFile";
 const SAC_OUTPUT_CHANNEL_NAME = "SaC Compiler";

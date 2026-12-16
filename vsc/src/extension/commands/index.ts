@@ -6,7 +6,7 @@ import { runSac2cCommand } from "$extension/commands/runSac2cCommand";
 import { runSelectedFileCommand } from "$extension/commands/runSelectedFileCommand";
 import { runSelectedFileInTerminalCommand } from "$extension/commands/runSelectedFileInTerminalCommand";
 import type { ExtensionCommand } from "$extension/commands/types";
-import { Logger } from "$util/logging";
+import { Logger } from "$extension/logging";
 import { generateCompilerConfigCommand } from "./generateCompilerConfigCommand";
 
 const COMMANDS: ExtensionCommand[] = [

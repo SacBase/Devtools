@@ -1,7 +1,7 @@
 /**
  * JetBrains entry point of the SaC language server.
  *
- * This mirrors `vscode/src/lsp-server/server.ts` (diagnostics, hover, definition) and additionally
+ * This mirrors `lsp/src/server/server.ts` (diagnostics, hover, definition) and additionally
  * serves the features that the VS Code extension implements client-side:
  *   - textDocument/formatting and rangeFormatting (SaC formatter + `.sac-format`)
  *   - textDocument/documentSymbol (outline / structure view)

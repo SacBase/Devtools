@@ -9,7 +9,7 @@ import {
     runSac2cWithRetry,
 } from "$extension/commands/contextMenuHelpers";
 import type { ExtensionCommand } from "$extension/commands/types";
-import { Logger } from "$util/logging";
+import { Logger } from "$extension/logging";
 
 const COMMAND_ID = "sac.runSelectedFileInTerminal";
 

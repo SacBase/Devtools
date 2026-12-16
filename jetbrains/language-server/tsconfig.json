@@ -13,11 +13,12 @@
     "baseUrl": ".",
     "paths": {
       "vscode": ["./src/vscodeShim.ts"],
-      "$sac2c/*": ["../../vsc/src/sac2c/*"],
-      "$util/*": ["../../vsc/src/util/*"],
+      "$settings": ["../../lsp/src/settings.ts"],
+      "$sac2c/*": ["../../lsp/src/sac2c/*"],
+      "$util/*": ["../../lsp/src/util/*"],
+      "$constants/*": ["../../lsp/src/constants/*"],
+      "$lsp-server/*": ["../../lsp/src/server/*"],
       "$extension/*": ["../../vsc/src/extension/*"],
-      "$constants/*": ["../../vsc/src/constants/*"],
-      "$lsp-server/*": ["../../vsc/src/lsp-server/*"],
       "$copilot/*": ["../../vsc/src/copilot/*"]
     }
   },

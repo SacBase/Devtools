@@ -10,6 +10,7 @@ vsc-extension-quickstart.md
 
 # Source / tests / build output
 src/**
+scripts/**
 test/**
 tests/**
 __tests__/**

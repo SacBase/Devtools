@@ -12,13 +12,13 @@ plugins {
 group = providers.gradleProperty("pluginGroup").get()
 version = providers.gradleProperty("pluginVersion").get()
 
-/** The VS Code extension checkout that holds the shared language server, grammars and docs. */
+/** The shared language server (lsp/ in this monorepo). */
+val sacLspDir: File = file(providers.gradleProperty("sacLspDir").get())
+
+/** The VS Code extension (vsc/ in this monorepo): grammars, docs and the formatter. */
 val sacVscodeDir: File = file(providers.gradleProperty("sacVscodeDir").get())
-if (!sacVscodeDir.resolve("src/lsp-server/server.ts").isFile) {
-    throw GradleException(
-        "SaC VS Code extension sources not found in $sacVscodeDir. " +
-            "Build from a full Devtools checkout (or pass -PsacVscodeDir=<path to the vsc directory>).",
-    )
+if (!sacLspDir.resolve("src/server/server.ts").isFile || !sacVscodeDir.resolve("package.json").isFile) {
+    throw GradleException("SaC lsp/ or vsc/ not found next to jetbrains/. Build from a full Devtools checkout.")
 }
 val languageServerDir: File = file("language-server")
 val bundledServerFile = layout.buildDirectory.file("language-server/server.js")
@@ -111,16 +111,18 @@ val installLanguageServerDeps = tasks.register<Exec>("installLanguageServerDeps"
     outputs.dir(languageServerDir.resolve("node_modules"))
 }
 
-/** Bundles the SaC language server (VS Code extension sources + JetBrains entry) into one JS file. */
+/** Bundles the SaC language server (shared lsp/ and vsc/ sources + JetBrains entry) into one JS file. */
 val bundleLanguageServer = tasks.register<Exec>("bundleLanguageServer") {
     group = "sac"
     description = "Bundles the SaC language server with esbuild."
     dependsOn(installLanguageServerDeps)
     workingDir = languageServerDir
     val outFile = bundledServerFile.get().asFile
-    commandLine("node", "build.mjs", "--vscode", sacVscodeDir.absolutePath, "--out", outFile.absolutePath)
+    commandLine("node", "build.mjs", "--out", outFile.absolutePath)
     inputs.dir(languageServerDir.resolve("src"))
     inputs.file(languageServerDir.resolve("build.mjs"))
+    inputs.file(languageServerDir.resolve("tsconfig.json"))
+    inputs.dir(sacLspDir.resolve("src"))
     inputs.dir(sacVscodeDir.resolve("src"))
     outputs.file(outFile)
 }

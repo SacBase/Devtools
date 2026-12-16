@@ -4,7 +4,7 @@
 import { spawn } from "child_process";
 import * as path from "path";
 
-import type { SacSettings } from "$extension/settings";
+import type { SacSettings } from "$settings";
 import { resolveSac2cPath } from "$sac2c/invoke/resolver";
 import type { CompilerNavigationRuntimeConfig, SacCompilerRunResult, SacInvocation } from "$sac2c/invoke/types";
 
