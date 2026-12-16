@@ -15,10 +15,16 @@ version = providers.gradleProperty("pluginVersion").get()
 /** The shared language server (lsp/ in this monorepo). */
 val sacLspDir: File = file(providers.gradleProperty("sacLspDir").get())
 
-/** The VS Code extension (vsc/ in this monorepo): grammars, docs and the formatter. */
+/** The VS Code extension (vsc/ in this monorepo): language contributions and the formatter. */
 val sacVscodeDir: File = file(providers.gradleProperty("sacVscodeDir").get())
-if (!sacLspDir.resolve("src/server/server.ts").isFile || !sacVscodeDir.resolve("package.json").isFile) {
-    throw GradleException("SaC lsp/ or vsc/ not found next to jetbrains/. Build from a full Devtools checkout.")
+
+/** Assets shared by both editors (common/ in this monorepo): grammars, snippets, hover docs. */
+val sacCommonDir: File = file(providers.gradleProperty("sacCommonDir").get())
+if (!sacLspDir.resolve("src/server/server.ts").isFile ||
+    !sacVscodeDir.resolve("package.json").isFile ||
+    !sacCommonDir.resolve("syntaxes").isDirectory
+) {
+    throw GradleException("SaC lsp/, vsc/ or common/ not found next to jetbrains/. Build from a full Devtools checkout.")
 }
 val languageServerDir: File = file("language-server")
 val bundledServerFile = layout.buildDirectory.file("language-server/server.js")
@@ -133,12 +139,13 @@ val bundleLanguageServer = tasks.register<Exec>("bundleLanguageServer") {
  */
 val generateTextMateBundle = tasks.register("generateTextMateBundle") {
     group = "sac"
-    description = "Assembles the SaC TextMate bundle from the VS Code extension."
+    description = "Assembles the SaC TextMate bundle from the VS Code extension and the shared grammars."
     val vscodeDir = sacVscodeDir
+    val syntaxesDir = sacCommonDir.resolve("syntaxes")
     val outputDir = textMateBundleDir.get().asFile
     inputs.file(vscodeDir.resolve("package.json"))
     inputs.file(vscodeDir.resolve("language-configuration.json"))
-    inputs.dir(vscodeDir.resolve("syntaxes"))
+    inputs.dir(syntaxesDir)
     outputs.dir(outputDir)
 
     doLast {
@@ -167,7 +174,7 @@ val generateTextMateBundle = tasks.register("generateTextMateBundle") {
         outputDir.resolve("package.json").writeText(JsonOutput.prettyPrint(JsonOutput.toJson(trimmed)))
 
         vscodeDir.resolve("language-configuration.json").copyTo(outputDir.resolve("language-configuration.json"))
-        vscodeDir.resolve("syntaxes").copyRecursively(outputDir.resolve("syntaxes"))
+        syntaxesDir.copyRecursively(outputDir.resolve("syntaxes"))
     }
 }
 
@@ -305,7 +312,7 @@ val liveTemplatesDir = layout.buildDirectory.dir("generated/liveTemplates")
 val generateLiveTemplates = tasks.register("generateLiveTemplates") {
     group = "sac"
     description = "Converts the VS Code snippets into IntelliJ Live Templates."
-    val snippetsFile = sacVscodeDir.resolve("snippets/sac.code-snippets")
+    val snippetsFile = sacCommonDir.resolve("snippets/sac.code-snippets")
     // Corrected and extra snippets (same format, meant for upstream SacBase/vscode): an entry with
     // the same name replaces the vendored one, a new one follows the entry before it in this file.
     val overridesFile = file("snippets/sac-overrides.code-snippets")
@@ -342,7 +349,7 @@ fun org.jetbrains.intellij.platform.gradle.tasks.PrepareSandboxTask.addSacResour
     from(bundledServerFile) { into("$pluginDirName/language-server") }
     from(textMateBundleDir) { into("$pluginDirName/textmate/sac") }
     // Hover documentation is looked up under <extensionPath>/docs by the language server.
-    from(sacVscodeDir.resolve("docs")) {
+    from(sacCommonDir.resolve("docs")) {
         into("$pluginDirName/docs")
         exclude("private/**")
     }

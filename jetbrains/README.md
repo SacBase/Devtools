@@ -126,7 +126,7 @@ Settings → Plugins → ⚙ → **Install Plugin from Disk…** → `build/dist
 
 ## Build
 
-The build reads `../lsp` and `../vsc`, so build from a full Devtools checkout.
+The build reads `../lsp`, `../vsc` and `../common`, so build from a full Devtools checkout.
 
 The build needs Java 25. CLion ships one, so no separate JDK is needed:
 
@@ -241,8 +241,8 @@ src/test/kotlin/        headless CLion tests (server start, diagnostics, formatt
 ```
 
 At build time `prepareSandbox` places `language-server/server.js`, the TextMate bundle
-(`textmate/sac`, generated from the extension's `package.json`, grammars and snippets) and the
-extension's `docs/` next to the plugin jar.
+(`textmate/sac`, generated from `../vsc/package.json` and the grammars in `../common/syntaxes`)
+and `../common/docs` next to the plugin jar.
 
 ## Upstream notes
 
@@ -254,7 +254,7 @@ the upstream file, and VS Code would get them over LSP as well.
 ## License
 
 MIT, see [LICENSE](LICENSE). The plugin bundles code, the grammar, snippets and docs from the
-[SaC VS Code extension](https://github.com/SacBase/vscode) (MIT, Luuk Kablan); its license ships in
+[SaC VS Code extension](../vsc) (MIT, Luuk Kablan); its license ships in
 the plugin under `licenses/`.
 
 ## Demo GIF

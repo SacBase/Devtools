@@ -3,6 +3,11 @@ out
 *.vsix
 .env
 .ignored
-docs/private/*
+
+# Copied from ../common by scripts/sync-common.mjs; edit them there
+/syntaxes/
+/snippets/
+/docs/
+/icons/logo*.png
 .ignored
 .archive

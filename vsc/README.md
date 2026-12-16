@@ -50,7 +50,7 @@ Formatting precedence is:
 
 Use the command **"SaC: Generate Default .sac-format File"** to scaffold a `.sac-format` in your workspace root.
 
-See [docs/formatting.md](docs/formatting.md) for supported keys and configuration.
+See [common/docs/formatting.md](../common/docs/formatting.md) for supported keys and configuration.
 
 ## Requirements
 
