@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "vsc/**"
+      - "lsp/**"
+      - "common/**"
       - ".github/workflows/vsix-release.yml"
     tags:
       - "*"
@@ -37,7 +39,9 @@ jobs:
         with:
           node-version: "24.14.0"
           cache: npm
-          cache-dependency-path: vsc/package-lock.json
+          cache-dependency-path: |
+            vsc/package-lock.json
+            lsp/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -224,7 +228,9 @@ jobs:
         with:
           node-version: "24.14.0"
           cache: npm
-          cache-dependency-path: vsc/package-lock.json
+          cache-dependency-path: |
+            vsc/package-lock.json
+            lsp/package-lock.json
 
       - name: Install dependencies
         if: steps.gate.outputs.matched == 'true' && steps.gate.outputs.on_main == 'true'
