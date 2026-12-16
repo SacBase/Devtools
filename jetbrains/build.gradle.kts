@@ -17,7 +17,7 @@ val sacVscodeDir: File = file(providers.gradleProperty("sacVscodeDir").get())
 if (!sacVscodeDir.resolve("src/lsp-server/server.ts").isFile) {
     throw GradleException(
         "SaC VS Code extension sources not found in $sacVscodeDir. " +
-            "Run `git submodule update --init` (or pass -PsacVscodeDir=<path to a vscode checkout>).",
+            "Build from a full Devtools checkout (or pass -PsacVscodeDir=<path to the vsc directory>).",
     )
 }
 val languageServerDir: File = file("language-server")

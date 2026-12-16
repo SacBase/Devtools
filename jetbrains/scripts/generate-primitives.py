@@ -6,7 +6,7 @@ The primitive functions (prfs) that SaC code may call are the KEYWORD_PRF entrie
 src/libsac2c/scanparse/prf.def; their arity and argument shape classes come from the matching
 PRF entry in src/libsac2c/tree/prf_info.mac.
 
-    scripts/generate-primitives.py ../sac2c
+    scripts/generate-primitives.py ../../sac2c
 """
 import re
 import sys

@@ -1,3 +1,0 @@
-[submodule "vendor/vscode"]
-	path = vendor/vscode
-	url = https://github.com/SacBase/vscode.git

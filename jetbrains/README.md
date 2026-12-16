@@ -1,8 +1,7 @@
 # SaC Language Support for CLion / JetBrains IDEs
 
 JetBrains plugin for [SaC (Single Assignment C)](https://www.sac-home.org), built from the
-[SaC VS Code extension](https://github.com/SacBase/vscode), which is included as a git submodule in
-`vendor/vscode`. Both editors share the same language server, grammar and docs: nothing is
+SaC VS Code extension in the sibling [`vsc/`](../vsc) directory of this repository. Both editors share the same language server, grammar and docs: nothing is
 reimplemented, the plugin bundles them at build time.
 
 ![Writing and running a SaC program in CLion](docs/demo.gif)
@@ -126,17 +125,7 @@ Settings → Plugins → ⚙ → **Install Plugin from Disk…** → `build/dist
 
 ## Build
 
-Clone with the submodule:
-
-```bash
-git clone --recursive <this repo>
-```
-
-In an existing clone, or after the submodule was moved to a newer commit:
-
-```bash
-git submodule update --init
-```
+The build reads the VS Code extension from `../vsc`, so build from a full Devtools checkout.
 
 The build needs Java 25. CLion ships one, so no separate JDK is needed:
 
@@ -170,28 +159,15 @@ npm --prefix language-server run typecheck
 ```
 
 `npm` and `node` must be on `PATH` for the build, since the language server is bundled with
-esbuild. To build against a VS Code extension checkout you are editing instead of the submodule,
-pass `-PsacVscodeDir=../vscode`.
+esbuild. To build against another VS Code extension checkout, pass `-PsacVscodeDir=<path>`.
 
 ### Updating the primitive function list
 
 `language-server/src/primitives.generated.ts` is generated from a sac2c checkout:
 
 ```bash
-scripts/generate-primitives.py ../sac2c
+scripts/generate-primitives.py ../../sac2c
 ```
-
-### Updating the VS Code extension
-
-```bash
-git -C vendor/vscode pull origin main
-```
-
-```bash
-git add vendor/vscode
-```
-
-Then rebuild and run the tests before committing the new submodule commit.
 
 ### Release to the JetBrains Marketplace
 
@@ -246,7 +222,6 @@ expires, signing fails: move the old files away and run `scripts/generate-signin
 ## Layout
 
 ```
-vendor/vscode/          git submodule: the SaC VS Code extension (server, grammar, snippets, docs)
 language-server/        JetBrains entry point of the language server (TypeScript)
   src/server.ts         upstream server.ts + formatting, documentSymbol, references, completion, fallbacks
   src/sourceModel.ts    regex model of SaC sources (signatures, structs, typedefs, objdefs, use statements)
@@ -255,13 +230,13 @@ language-server/        JetBrains entry point of the language server (TypeScript
   src/pragmas.ts        #pragma completion: where pragmas are allowed, their names and wlcomp/gpukernel functions
   src/variables.ts      local variables: definitions, usages, scope
   src/vscodeShim.ts     tiny stand-in for the `vscode` module so shared VS Code code runs in the server
-  build.mjs             esbuild bundle of src/ + vendor/vscode/src
+  build.mjs             esbuild bundle of src/ + ../vsc/src
 src/main/kotlin/        plugin: LSP client descriptor, TextMate bundle provider, settings, actions
   phases/               sac2c phase viewer (-h break parser, cached -b runs, tab, chooser, diff)
   flags/                completion in `// sac2c:` lines (-h all parser, values, documentation)
 src/test/kotlin/        headless CLion tests (server start, diagnostics, formatting, hover,
                         definition, structure view, highlighting, compile + run); the stdlib
-                        tests use ../Stdlib (or -Dsac.stdlib.dir) and skip when it is not built
+                        tests use ../../Stdlib (or -Dsac.stdlib.dir) and skip when it is not built
 ```
 
 At build time `prepareSandbox` places `language-server/server.js`, the TextMate bundle

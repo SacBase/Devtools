@@ -16,14 +16,14 @@ import java.io.File
 /**
  * Same checks as [SacPluginIntegrationTest], but against a built SaC standard library.
  *
- * Looks for the stdlib in `-Dsac.stdlib.dir` or a sibling `../Stdlib` checkout and skips when
+ * Looks for the stdlib in `-Dsac.stdlib.dir` or a `Stdlib` checkout next to the Devtools checkout and skips when
  * `lib/` is missing. sac2c finds the libraries through the plugin's "extra sac2c arguments"
  * (`-L <stdlib>/lib -T <stdlib>/lib`), which is also how users point the plugin at a local build.
  */
 class SacStdlibIntegrationTest : UsefulTestCase() {
 
     private lateinit var fixture: CodeInsightTestFixture
-    private val stdlibLib: File? = (System.getProperty("sac.stdlib.dir")?.let(::File) ?: File("../Stdlib"))
+    private val stdlibLib: File? = (System.getProperty("sac.stdlib.dir")?.let(::File) ?: File("../../Stdlib"))
         .resolve("lib").canonicalFile.takeIf { it.resolve("host").isDirectory }
 
     override fun setUp() {
