@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "vsc/**"
+      - ".github/workflows/vsix-release.yml"
     tags:
       - "*"
   workflow_dispatch:
@@ -16,6 +19,9 @@ jobs:
     name: Nightly VSIX
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/main')
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vsc
     concurrency:
       group: nightly-vsix-release
       cancel-in-progress: false
@@ -31,6 +37,7 @@ jobs:
         with:
           node-version: "24.14.0"
           cache: npm
+          cache-dependency-path: vsc/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -56,7 +63,7 @@ jobs:
             const version = process.env.PACKAGE_VERSION;
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            const releaseTag = 'nightly-builds';
+            const releaseTag = 'vsc-nightly-builds';
             const releaseName = 'Nightly Builds';
             const releaseBody = [
               '# Nightly Builds',
@@ -145,7 +152,7 @@ jobs:
             const repo = context.repo.repo;
             const releaseId = Number.parseInt(process.env.RELEASE_ID, 10);
             const assetName = process.env.ASSET_NAME;
-            const assetPath = `${process.env.GITHUB_WORKSPACE}/${assetName}`;
+            const assetPath = `${process.env.GITHUB_WORKSPACE}/vsc/${assetName}`;
 
             const assets = await github.paginate(github.rest.repos.listReleaseAssets, {
               owner,
@@ -175,6 +182,9 @@ jobs:
     name: Stable VSIX
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vsc
     concurrency:
       group: stable-vsix-release
       cancel-in-progress: false
@@ -214,6 +224,7 @@ jobs:
         with:
           node-version: "24.14.0"
           cache: npm
+          cache-dependency-path: vsc/package-lock.json
 
       - name: Install dependencies
         if: steps.gate.outputs.matched == 'true' && steps.gate.outputs.on_main == 'true'
@@ -240,7 +251,7 @@ jobs:
           script: |
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            const releaseTag = 'stable-releases';
+            const releaseTag = 'vsc-stable-releases';
             const releaseName = 'Stable Releases';
             const releaseBody = [
               '# Stable Releases',
@@ -293,7 +304,7 @@ jobs:
             const releaseId = Number.parseInt(process.env.RELEASE_ID, 10);
             const version = process.env.VERSION;
             const assetName = `sac-language-support-${version}.vsix`;
-            const assetPath = `${process.env.GITHUB_WORKSPACE}/${assetName}`;
+            const assetPath = `${process.env.GITHUB_WORKSPACE}/vsc/${assetName}`;
 
             const assets = await github.paginate(github.rest.repos.listReleaseAssets, {
               owner,

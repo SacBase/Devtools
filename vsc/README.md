@@ -149,4 +149,4 @@ If you are on Windows and do not have a native `sac2c` binary, recommended optio
 
 Issues and feature requests are welcome:
 
-- https://github.com/SacBase/vscode/issues
+- https://github.com/SacBase/Devtools/issues

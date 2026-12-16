@@ -14,7 +14,7 @@ Please check the following first:
 ## Get Help
 
 - GitHub Issues (bug reports and feature requests):
-  - https://github.com/SacBase/vscode/issues
+  - https://github.com/SacBase/Devtools/issues
 - Maintainer profile:
   - https://github.com/LuckyLuuk12
 

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Support
-    url: https://github.com/SacBase/vscode/blob/master/SUPPORT.md
+    url: https://github.com/SacBase/Devtools/blob/main/vsc/SUPPORT.md
     about: Please read support guidance before opening a new issue.
   - name: Existing issues
-    url: https://github.com/SacBase/vscode/issues
+    url: https://github.com/SacBase/Devtools/issues
     about: Search existing issues before creating a new one.

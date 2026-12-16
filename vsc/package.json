@@ -10,12 +10,13 @@
   "displayName": "SaC (Single Assignment C) Language Support",
   "description": "VS Code extension providing language support and improved developer workflow for SaC (Single Assignment C), including syntax highlighting and compiler diagnostics.",
   "repository": {
-    "url": "https://github.com/SacBase/vscode"
+    "url": "https://github.com/SacBase/Devtools",
+    "directory": "vsc"
   },
   "license": "MIT",
   "bugs": {
     "email": "luuk@kablan.nl",
-    "url": "https://github.com/SacBase/vscode/issues"
+    "url": "https://github.com/SacBase/Devtools/issues"
   },
   "keywords": [
     "sac",

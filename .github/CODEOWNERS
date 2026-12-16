@@ -1,2 +1,4 @@
-# Default code owners
-* @LuckyLuuk12
+# Default code owners (the last matching pattern wins)
+* @LuckyLuuk12 @tintin10q
+/vsc/ @LuckyLuuk12
+/jetbrains/ @tintin10q
